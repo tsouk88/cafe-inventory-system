@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ad6ab854a0751b6f6f78b1f5b883e1f7506d6c1c3a00cc3950408f7278f8cd3c",
+  "pageVersion": "sha256:fd4d3367a0123b9a81f6908531860ff65bb813308cf9f04c5522ca246522820b",
   "claims": [
     {
       "id": "claim_e816e291cb5f4108a51cd85190e36cf1",
-      "statement": "The four core entities are Variety, Product, Batch, and StockMovement defined in models.py; products and batches both carry a variety_id foreign key, and stock_movements.barcode is a nullable FK to products.barcode so manual deductions and batch restocks are not tied to a product.",
+      "statement": "The four core entities are Variety, Product, Batch, and StockMovement defined in models.py; products and batches both carry a variety_id foreign key, and stock_movements carries a nullable barcode FK to products.barcode plus a nullable batch_id FK to batches.id and a non-nullable reason column, so manual deductions, restocks, corrections, discards, and unattributed shortfall movements are all representable in the ledger.",
       "evidence": [
         {
-          "resource": "repo://models.py#L14-L45",
-          "version": "repo-lines-v1:sha256:795916abe45ebff61c12f005052acd328eb1576571cc7675fb3fbbc3a1ccbc42:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNzExN2U2ODIwMzg1MGUwZGRlN2Y1YmFjMzFmODg4ZTdkYjY1MDQwNjc3NTA3MmJmZjQ0ZWUzNmRlZjIwM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YTc1ZmU1MWIyNTI2MDhhYTNjYzIzOWY3NGVjMzNmYTIxOTJhMzQ5ZDEyM2UzYTQ5NGQ3ZGVlNjVjMGYwZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2MTM4ZjY0YTk2NTAwNDk1NGEwY2M0M2I3NmQ3ODQ0MzhkNDZiN2M3YmJjZDU2ZDZiOWMwNjMwMzAwYTM4NWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://models.py#L20-L53",
+          "version": "repo-lines-v1:sha256:c0d1a941992e2afc85a3714d919df663d4b332c44651f7dfb37df246bdab6df1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNzExN2U2ODIwMzg1MGUwZGRlN2Y1YmFjMzFmODg4ZTdkYjY1MDQwNjc3NTA3MmJmZjQ0ZWUzNmRlZjIwM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlNTc0NGU2ODc2OWE2YzE5MDE0ZmJjNjdlMTE1ODZiNDJhYjBlZDczMWY3MGFjNzcxOWVhNGM4ZjE1OGJjYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2MTM4ZjY0YTk2NTAwNDk1NGEwY2M0M2I3NmQ3ODQ0MzhkNDZiN2M3YmJjZDU2ZDZiOWMwNjMwMzAwYTM4NWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -17,12 +17,16 @@
       "statement": "Variety.tracking_type (TrackingType enum: WEIGHT or UNITS) is the branch that governs how stock is consumed: scanning resolves the product, then uses the variety's tracking_type to decide the deduction path.",
       "evidence": [
         {
-          "resource": "repo://main.py#L70-L125",
-          "version": "repo-lines-v1:sha256:1c4d0cdd3c4765682e2dd96feabbdfc9f70132aecf825be663976db680782d4f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyNTU5NDI3M2FjMDE4OTAwMDRiYmMxMWMwOWJkMWYzMzEzYjZlZjFlNjkxNDk4ZDY1ZGE2ZTRjYzk1OWQ2YmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzYmVjODk1NjNiZGMyZjU4NjdhNjQwMGY5MGJhOWZlZDIwZjE0NmY2YzA4NzAwNGMzNTI4NjlkYmRmYWE2NDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1MGUzN2E4NzgyYjJjNmE0NjkyZDUyYWJiMTRkYTQ1YTRjYzM0NGExZmE5OWE4Njg4NjJlZTE4MWFiNmZiNTMifQ"
+          "resource": "repo://main.py#L152-L158",
+          "version": "repo-lines-v1:sha256:6a7eecfb346a89ed3e4a76c5c4d13a001dd7bc73f8f559d10bb76047150b53ae:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQxMTMyZjRmZjFlNzQxZmQ5N2RhMWNlMzA4MmRhOTQ1YTlkY2ZkMjE4NDlmYjEwOWE2NjljY2ViMzQ4YTY4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA4NjQ3NjI4MDFiOWUwZTU5MGVjZTcwODA1YTZkYmM3NjFhZWMyYzdkOGNjZGYxNDliYmZkMWEzMDc2NzE5YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODE4NGVmNmZlMWY4MDI1NTdlMGQyOWEwZjliNGI4OTVhMmFiMDU1YWIwZjUwZWJmZWFiNGFkNzA5Mzk2MzNjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjhiM2VlZmY0ZWVmOTU4NWVlNDRhYjM1ZDQzZGFmY2Q0ZDBlYTJiZmI4MTRlNmI0ODI5NTNjMTI0YmQxNWY0YyJ9"
         },
         {
-          "resource": "repo://models.py#L10-L12",
-          "version": "repo-lines-v1:sha256:1cfa4cb54b0ec01718f7393b011c7ca8c9ef8fb0ba4c0ee124fb90d6ed26a789:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc4OGUxMTBmZjE3MzQzNTQ3YTI0ZjUwMjNlODljN2Q5OThkNjI0ODJlYmNjZTA5YTZlNzk3YWNjN2M2ZTlkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTU5ZWRlNTQzNzIzYWYzOTk1ZDdiNDQzYWIxNmI4OWYwYjA2YWUzNzkzZGY1NmI4ZjA1MWNkOWU2ZTZhNzFmYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWQxNTgzYTFiMjEzZmE2MWI1NWQ4MjcyMDhlYWY5OGQ4ZTUyOWUxNmRmYWVlZTM5MzgwZjk0YWJjMWM0ZjU4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDQyZDFiMTk3MmFhYjA4MjlhNWYwOTBkZDI5NTI1NWMzY2ViYmZlZDE2MTI5MDI5OTdhNTIyY2UyN2NmZGIzMCJ9"
+          "resource": "repo://main.py#L76-L82",
+          "version": "repo-lines-v1:sha256:82f28eb2b502a5b917981d4be3ac4ad290de302df326022645fae08111474b72:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTI1NTk0MjczYWMwMTg5MDAwNGJiYzExYzA5YmQxZjMzMTNiNmVmMWU2OTE0OThkNjVkYTZlNGNjOTU5ZDZiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdkNmMxNGYxOTdjYWM2ZmIyZGE3NjlmMTg5ZjdlNjE2MzQ5MmNhNmExMmVjNzhhMDFlNzM5NzNhYTg3MTVjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjNiZWM4OTU2M2JkYzJmNTg2N2E2NDAwZjkwYmE5ZmVkMjBmMTQ2ZjZjMDg3MDA0YzM1Mjg2OWRiZGZhYTY0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmM0NGVhNTlhNDUwN2NjYmI4MDU2NTA4ZmVkMGU4MGIzMjQ3ZWFmMWUxOGE5NmI2M2M2YWY2OWQ5OGRkYWE3OCJ9"
+        },
+        {
+          "resource": "repo://models.py#L16-L25",
+          "version": "repo-lines-v1:sha256:aff69e39f7cb3d3b3cbeb9fc8ea800f31426096f4817bd3b0c3a2b72f04a07c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3ODhlMTEwZmYxNzM0MzU0N2EyNGY1MDIzZTg5YzdkOTk4ZDYyNDgyZWJjY2UwOWE2ZTc5N2FjYzdjNmU5ZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMTA5ZGM0NjdiMjc5NTcxZjY3NTliYTc2YTI4ZDY0YzBjNWI1NDUyNjNiOGI5MmFjZDlkMDYyZTQ5OGE3NTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmMDAwOGU4OTNjNTUxY2U1MDliNmFmNTc2ZmUxNWRiMzYxZjYyMWVmZjAzMDU4Y2Q0ZTkwMzRiZDJhZDQxZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyOTUyNjhjYWE3NTUxYTc4ZjEyMzBiYWQ1NDQ1NGQxZGM1Yjk5NDQ1OWU0NDY5ZjQ5MGVjMzkyOTE4YmQ2OTQifQ"
         }
       ]
     },
@@ -31,26 +35,26 @@
       "statement": "Product.barcode is the primary key of products; package_size_grams is nullable but required for weight-tracked products because a scan consumes exactly that many grams.",
       "evidence": [
         {
-          "resource": "repo://main.py#L76-L79",
+          "resource": "repo://main.py#L82-L85",
           "version": "repo-lines-v1:sha256:c109a3ba549b3427462eb54b59a70d3d4f8cf42b7c6501623140f3206ba93244:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdkNmMxNGYxOTdjYWM2ZmIyZGE3NjlmMTg5ZjdlNjE2MzQ5MmNhNmExMmVjNzhhMDFlNzM5NzNhYTg3MTVjYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY0MWMyMjNlZTU3YjFkZjEzYjAyNjczNTc1M2IzZGQxMTY1MWI5ZjUwZWI0YjJmMjc3NzQ2NzFhY2I2MDdiNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjBlNzhiMmYxMjdkYTc2MDQzZTU2NzM4ZDUwZDYzNGY2NmVhOGNlNjM3YWU0NWYzODNmNjMxNGVkMmU0NDQ4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWE3ZGMyYTcwODMwZGIwNjJmMzBkNzZkMzZkYzBjNjZiNDU1MTU0ZjIxNDQxY2Q5ODE1YWE0YmM1MGY0MjNmZiJ9"
         },
         {
-          "resource": "repo://models.py#L21-L26",
+          "resource": "repo://models.py#L27-L32",
           "version": "repo-lines-v1:sha256:ba00bc478236aaa399c7e4d1b7454dc63c788cec4e8d5f0ee967a10c7e671c28:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDdmZDdhM2ZhNWM0YzBlNWM4YzJiN2M1OGY3OTg0YzVmNDVhY2E3YzM5ZmM5YTVmNzRlNTk4ZjFjZDY5YjI1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM1NjYxZjVjMWU5NzYxZGQ5N2U4ZWU3NWFmYWQ4YmNmNWM4YjkxY2Y5OGQxZTkwZWJiYjU0ZDA3ZjMwMjhkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzM1ZjZhOWFiYjU2NmE2MTYwM2JjNTkyZmM1N2IzM2EyZGQzYTM5NmY4YTIyZmNhOTc3ODQ0YmRmZTQxNzgyNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzA2ZGVjM2E5ZmNhNmJlNzI1ZjEwYmNiNTA5ZmZmYzY1NzgyNjA5NGY1MDQyOWY2NGIxZDA5ZjJmMzRlODAxMCJ9"
         }
       ]
     },
     {
       "id": "claim_8ece0dec6ed0448f87870edb5127e54f",
-      "statement": "FIFO is by earliest expiry_date first, not by insertion order: scan_barcode and manual_deduct order batches by Batch.expiry_date and spill remaining demand across later batches when the earliest is exhausted; this is the central invariant to preserve.",
+      "statement": "FEFO is by earliest expiry_date first, not by insertion order: scan_barcode and manual_deduct consume only batches with expiry_date >= date.today(), ordered by Batch.expiry_date ascending under with_for_update() row locks, and spill remaining demand into later batches when the earliest is exhausted; this earliest-unexpired-expiry-first drain order is the central invariant to preserve.",
       "evidence": [
         {
-          "resource": "repo://main.py#L134-L168",
-          "version": "repo-lines-v1:sha256:bbcfe551a02e2b27a3a5ddbbc967c03030f962b970230e8c4be64f339eca736c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhNTg5ZGEyNmYxZGYxNzNhOGEzOTdmNjVkOTdjMjNmZTJkMjBkMTcyMTk1MjBlYzFiOTRkN2EzNjk5M2RjZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1ZTAzOTdiMzc1Y2NmOGQxMTQyNmFlY2YzZjZkYWUxNTE4ZGM0YTcyYjM5YzE4ZTVhNzVjNzM0NTI2ZWM5MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmOWQ3MzYxMTE4NDhiYmQwOTg2NWY4MDY0NjVjNTdjYzlmNGFjYTNjY2JhZDIyOTA4YjllYTMxNDRjNzQyMjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2OTU5YTljNWQyNTM4YjgxZjJiMDZjZDM2NzY3YTM3Mjc0MzA5MmFhZGExMzYwYzlkYWZmMmJhN2ZiMjJhY2YifQ"
+          "resource": "repo://main.py#L158-L200",
+          "version": "repo-lines-v1:sha256:0e982730cfe848110af2ccc6e7ad9aff011b7885774a9c6d927e56a903af3b90:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwODY0NzYyODAxYjllMGU1OTBlY2U3MDgwNWE2ZGJjNzYxYWVjMmM3ZDhjY2RmMTQ5YmJmZDFhMzA3NjcxOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1ZTAzOTdiMzc1Y2NmOGQxMTQyNmFlY2YzZjZkYWUxNTE4ZGM0YTcyYjM5YzE4ZTVhNzVjNzM0NTI2ZWM5MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzMjE3NDRjZTc5YmNmMzBlZGIzMGQyZjkyMmY3MjViZDY1ODAyZGIxODUwOTRmMjJhZDY0NDRkZTBhNTRjMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzNDUzYzRkZWVmNDQ2MmQ4ODgzYWI1N2NlMDhmYzIxODI1MDUwZTVjYWQxMWUzMjZjNjQ4MzE0OTlhZDE5MjAifQ"
         },
         {
-          "resource": "repo://main.py#L80-L89",
-          "version": "repo-lines-v1:sha256:1863f9331a824f880cf5547a0830516b159678c29922d86447aa25adb4dae5b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwODMyMGMxYTNmNjYyMzlhODU3ZmMzNDI1ODMwNTg1Mzg5MDlmNjk2NTkzZGRhNmQxYTEwNzg1YWQxNmFiNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkM2VhMWE2MGNiN2I1M2MzYTZhYmI2MjczNjIwYzE3MGE2MGQ1MWFlNzdiMWQ2YTQ1Y2E0ZDdhOTI0ZTcxNjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjNDRlYTU5YTQ1MDdjY2JiODA1NjUwOGZlZDBlODBiMzI0N2VhZjFlMThhOTZiNjNjNmFmNjlkOThkZGFhNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExOTBmNWZmYmU3YWI4Njk2OTRkZDExZWY0YmNkODc4YjRlYmU0MGY2NDZlYWY5OTg1ZDYxODg3Y2E0ODRkNzIifQ"
+          "resource": "repo://main.py#L85-L97",
+          "version": "repo-lines-v1:sha256:3d92a6eb06f30ac26181e0cfe84ef40955c94a0d071d182140d31f74ba63b0ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2NDFjMjIzZWU1N2IxZGYxM2IwMjY3MzU3NTNiM2RkMTE2NTFiOWY1MGViNGIyZjI3Nzc0NjcxYWNiNjA3YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkM2VhMWE2MGNiN2I1M2MzYTZhYmI2MjczNjIwYzE3MGE2MGQ1MWFlNzdiMWQ2YTQ1Y2E0ZDdhOTI0ZTcxNjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlYjI4ZTExNDZiNDA2OTZmMzZiZjM1NDZjMzg4NzcyZmViMjhiNzdmNGZjMDZmZWZhNDExYjE4NzA1MGUyZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0MTBkM2VjNjQxMGZhM2I0Yjc2NDQ1YjgzNGNhNWUzYmYzNjY2ZGY0YzNiOWQ4MmQwODQ5MjIwMDU4OTFmMTUifQ"
         }
       ]
     },
@@ -59,34 +63,38 @@
       "statement": "The StockMovement.grams column is overloaded: it stores gram amounts for weight-tracked items but unit counts for unit-tracked items. create_batch stores units_remaining in grams for unit batches and scan_barcode stores grams=1 per unit scan, and scripts/low_stock.py sums movement.grams across both tracking types to estimate weekly consumption.",
       "evidence": [
         {
-          "resource": "repo://main.py#L114-L119",
-          "version": "repo-lines-v1:sha256:51347acd506515bfe3c7b958afd96cdcd6d428f34565a9cb78617f4652b6205f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzVlZWEwYjRmMzc5NzU1OWM1YTg1MzIyNDc0ZTU4Y2MwMGNhYjIzZGUzMDJmZmJiMGViMWQ2MjMyZDQ2MmRlZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUwMzJlOTY0ZDA5MzIzNTFlNWQxODUyNjkyODFiMTcxYTNhMDliMDhiMjg2ZTY2MWVhNDcwMzIzYzgyZWI0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzkzMmFmZWJjM2U1NDI1YzIyMjAzOWEzZDUzZWFkOWQ0ZmU3OTY3NzQ3MTE1YWU3NjY5NjBiYjJiZDk5ZDBmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWNkZjllYmRlMzM5MTZlYTNiNjEwMWI3N2I0MTdjZmIxNWExMjhiMjVkZmI2ZTRhYTUzMThkY2UxOTQ3MmJmOCJ9"
+          "resource": "repo://main.py#L138-L144",
+          "version": "repo-lines-v1:sha256:41b9cb4401a51317dc35ce4994238a1f8c4424e9b6cd5d837deb3c1e4c2a6358:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmVlNjRkNDU0NzI4NTJmYWE3Njc0Njk0YTUyYmM0Yjg4MDA0MmQzNzBkNWNiNzAyM2YxZGU2MzJkNmE2MzVkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUwMzJlOTY0ZDA5MzIzNTFlNWQxODUyNjkyODFiMTcxYTNhMDliMDhiMjg2ZTY2MWVhNDcwMzIzYzgyZWI0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGZjOGI4YjFlMjk3MTMzZTdlYmZmZWFlNjcyNWFhOGJlYjY1NmVlNGQ0YzBjN2Y1OTMwZTViMjJmNTFjODllNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWNkZjllYmRlMzM5MTZlYTNiNjEwMWI3N2I0MTdjZmIxNWExMjhiMjVkZmI2ZTRhYTUzMThkY2UxOTQ3MmJmOCJ9"
         },
         {
-          "resource": "repo://main.py#L48-L59",
-          "version": "repo-lines-v1:sha256:dc0b1ea09a140166165f43b02d2fff01af5cde09549461dd14885e99c2abd1d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlZTg2N2I0MzlhMzk2MDIzYzI4ZjUxYjkyOGMwZjhiZGU5OTIyN2ZhMzQxNjU1YzljOGZmNjFkMGYyNzcwYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwMDEwNWUwYTY4NTIxYzNkMzMyNjE1MzkwZTg1OWUzOWNmMjQxMjc0YTdkNzgxZDE5NmEzYWRhMDdiMTBmZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4OTU0ZjQ1NzZkNGVhMjg2MTRkOGE0NjgzZDIzY2IxZDgzMzBmZjNmYzg4ZWQwM2NiZDgzZTI1ZmZhZWE0NTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyMzhlNGRhNjc2NWY5Y2VhNmUxMDI0NGIyMzVkYWY4MTBkOWJjY2VhZjVlN2U2NmY5YmQzZWE5NjliYjZjZjMifQ"
+          "resource": "repo://main.py#L50-L65",
+          "version": "repo-lines-v1:sha256:3d9296a8e3708df45b8ade0ca1fcaca23aa293ec7b335eb1b1c3f84f9adb9419:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlZTg2N2I0MzlhMzk2MDIzYzI4ZjUxYjkyOGMwZjhiZGU5OTIyN2ZhMzQxNjU1YzljOGZmNjFkMGYyNzcwYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwMDEwNWUwYTY4NTIxYzNkMzMyNjE1MzkwZTg1OWUzOWNmMjQxMjc0YTdkNzgxZDE5NmEzYWRhMDdiMTBmZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjYTg4NzBlZDliNTBmNTY2YzFjNjE2M2IxNjg2ODViNmRmMjAwMTFlOGE0NmFjYTdhYTgxNTVkOWZiOTA5YWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyMzhlNGRhNjc2NWY5Y2VhNmUxMDI0NGIyMzVkYWY4MTBkOWJjY2VhZjVlN2U2NmY5YmQzZWE5NjliYjZjZjMifQ"
         },
         {
-          "resource": "repo://scripts/low_stock.py#L17-L18",
-          "version": "repo-lines-v1:sha256:255a5f196bea2d066574ec0d85d0acd3365dfd9475293e6c0203dab9ec8687c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTY0M2ViZDYzYThmYTJlMmMzNmYwODkwZTBhNDA5ZjY0NmU5OGFlMzZiMThmZmQ1YTNkMzkxNTlkODc5ZjBkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQxZTY0ZjlhZGQ4NjIyYjI4OGUwYWZkODBhMzdlMmU3M2NiNDkyMDg5MTQ4NjMxNGQ2NjFkMTA0M2U2OTliYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzkyODdkMjZkMGI2YmI0Zjg5MzlhNjM3NjgzN2YzM2RkY2RkNDNiYTdjZDVlZTNhM2EwNTU4ZmM0YWViM2FlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTY1NTgzYjYwMGE0NjAwNTk3ZGQwNjcxNzcyYTg4ZTY0YmQxNDI1OGI3NjYwNzQyMTc5NzljODExZGM4NDNhZiJ9"
+          "resource": "repo://scripts/low_stock.py#L14-L18",
+          "version": "repo-lines-v1:sha256:a221ad99e592ab1be1929b0972f3be40af23f200e9f232027e4a1b8a22c8932f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzNkY2IyOGY4MmMzYzQ4ODk1MzY5YzM3YzMyMWJiZjMwYjRlMGE1NWVjYTNkYmE2Y2M2YjBhZTJjMTM1MTUzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQxZTY0ZjlhZGQ4NjIyYjI4OGUwYWZkODBhMzdlMmU3M2NiNDkyMDg5MTQ4NjMxNGQ2NjFkMTA0M2U2OTliYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODFkZTUxNzUzMDMwZmNiYmFlODZlNmQ1Nzg5OGZhYzNjYWZmMzJmOTA5ZmQ3NDY2MWZmNzMxOTYwNGM2ZDUzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTY1NTgzYjYwMGE0NjAwNTk3ZGQwNjcxNzcyYTg4ZTY0YmQxNDI1OGI3NjYwNzQyMTc5NzljODExZGM4NDNhZiJ9"
         }
       ]
     },
     {
       "id": "claim_e08a2c9b91bb4863a806c69fa5a3d654",
-      "statement": "Direction enum has IN (restocks recorded by create_batch) and OUT (scans and manual deductions); StockMovement.barcode is nullable and set to None for manual deductions and batch restocks.",
+      "statement": "Direction has IN and OUT members; IN movements are written by create_batch (RESTOCK) and upward corrections, OUT movements by scans, manual deductions, downward corrections, and expiry discards; StockMovement.barcode is nullable and set to None for every producer except barcode scans.",
       "evidence": [
         {
-          "resource": "repo://main.py#L144-L147",
-          "version": "repo-lines-v1:sha256:e86c256ac06263a49c2852c74fe73deef9f41868b765564cd930678f37945e3a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmVlNjRkNDU0NzI4NTJmYWE3Njc0Njk0YTUyYmM0Yjg4MDA0MmQzNzBkNWNiNzAyM2YxZGU2MzJkNmE2MzVkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTU4ZjIxMjI5ZDUwNDg4MzE2N2E2NTE3NDEzOGE1OWIzYzg4Njc1NThiNmM5ZmQxYTU1ZThhOTVmYTEwNzhiMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDNlMTg5OTYxNjNhMmUyZGNmYTk2ODVkZDZmYzhiODBlY2FiNGZlOWI5YTA3ZTg5ZmQ5Y2Q0YzQ1NDdjOGU3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWUwY2M5MmRkM2E2YjhhMzZkZWRmNjc1NjczMzNmZmIxMWUxOWYyZjMwYTc2ZDU5ODkwMjRjOWMxZTE4NjlhMCJ9"
+          "resource": "repo://main.py#L172-L179",
+          "version": "repo-lines-v1:sha256:914e0c134d365580dba0eda63472498caba1f5422b432f993fc1f7e6e6036f86:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ0YjY4ZTcxYmNkM2E0YTBmODZhNzdmMThkNTZlMmY5NDdhODZlNWU2MTVjNDQzMTE0NWJkZjUxMTNlNjBhMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzE1M2IxNDk4OWEwM2RiYjQwNDc5OTQyMzIwYmM5MjA0YmM3ZDA5Y2VkNzBlMjEyNzJkNmQxNTAyMzQyNWExNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmZlYzY5MGIxYjdjY2NjOWVjMmJjMjlmY2UwNDU4ZTJmMDhjOTM3YTA5NGVlZWZiMDhjOWI4ZjdlMTM4Y2UzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTc3NTZhZjRkZmJjMTU0NjUyMGQ5N2I2ZDhiMmNlNzg2NTFmNDk4NDEwNjEwMDlhZTA3NWExMWY2MWJhYjdlMyJ9"
         },
         {
-          "resource": "repo://main.py#L49-L59",
-          "version": "repo-lines-v1:sha256:cd6c9af12356472c77bcdfb54661b1be1b344de17c607549275af74535bc0ba6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlZTY0ZDQ1NDcyODUyZmFhNzY3NDY5NGE1MmJjNGI4ODAwNDJkMzcwZDVjYjcwMjNmMWRlNjMyZDZhNjM1ZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwMDEwNWUwYTY4NTIxYzNkMzMyNjE1MzkwZTg1OWUzOWNmMjQxMjc0YTdkNzgxZDE5NmEzYWRhMDdiMTBmZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMjY0YjIwZmU5ZjVlZWQ1ZjJmY2QwYzIyNDFkOThjODUzMWRjYTQ3ZGFmNGZlY2EzNGU4MDMxOTIxZDI4YzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyMzhlNGRhNjc2NWY5Y2VhNmUxMDI0NGIyMzVkYWY4MTBkOWJjY2VhZjVlN2U2NmY5YmQzZWE5NjliYjZjZjMifQ"
+          "resource": "repo://main.py#L232-L238",
+          "version": "repo-lines-v1:sha256:ad40e888efbfbf311779decb1f77b80540c6630f2ba65b47ae2c266d58b236ef:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTM2ZTE3ZWI0ZjhlY2Q4NjJhMjNjNmUyNWM4NmNhN2YxYTAwZTRhY2ZhZmUyZjhkNmIyOWEyOTE5YjliMDI0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWU2ZWE4NDlhMmIzY2YwMjZmZWFlY2ZkNmM4MGZjM2RiMjIxZDIyYzhhYTU1N2EwN2M5ZThkNDhlYjBhY2ZiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzEyODk3YzcxYzU4NDM3NDA5OTAzNjI3Nzg2MGUwODkyODc1M2VmNzMyODNhNmVmMDI2MjM5Nzk3OGNkNmU0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWUzM2QxYjQ2ZDljZTRkZDNhN2M3NTI1M2VlNjlkNjdhNGUyZmZiZDcyMjUwNmQ4ODUwMWRlYjVhNjk5NmQzNyJ9"
+        },
+        {
+          "resource": "repo://main.py#L49-L65",
+          "version": "repo-lines-v1:sha256:95f59780e50a09f0eddc3901fc714204f59e91a6c167553f21f2c894d2efbfd3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1OTUwMDcyZmJhYTFmM2Y2MDBhOTA4YjE1ZDhhYjk2ZWIyMTJhYzczM2E0MzU4YzQ1ZGM0MWQzYjY3MWJlZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwMDEwNWUwYTY4NTIxYzNkMzMyNjE1MzkwZTg1OWUzOWNmMjQxMjc0YTdkNzgxZDE5NmEzYWRhMDdiMTBmZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkZTJhYmY2MGI0MDk1ZDc5MWEyMDQ4MGZmZmU3NTA4NjI5N2VjNmQ2ZDk3ZTliYTY0OTQzYWMzY2Q0Nzc2MjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyMzhlNGRhNjc2NWY5Y2VhNmUxMDI0NGIyMzVkYWY4MTBkOWJjY2VhZjVlN2U2NmY5YmQzZWE5NjliYjZjZjMifQ"
         },
         {
           "resource": "repo://models.py#L6-L8",
-          "version": "repo-lines-v1:sha256:ab9a418c4f088239b7a57bb2ca9a7e7f104ce466b104f4384a14d739f8afadf8:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmM2NGVlYTczNDZiZTY4NzZlNTdkYjkyODFkMmM5M2U1ZjkwMWQ4MjUyOTFmZTNmNDMxNGVhN2Y2ZjlhOTk1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBkNjVhNTliYTNlY2QzY2E4YmE3NDcyYjYwZGQ2YmJmMTNmNDM3ZDEwM2QxZTk5MjlhMmY0ZTYwMDAzOWFhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDExMjgyZDQ2ZWEwYzUyNWVjZmIyMjk1YTRkNWM3ZTExNTdhNWY5ZTk5NGNiNDNkYTYxMzg3ZmZiNTZmMGJjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDI4NTc1NGM4NzllZmMxYzUzNjYzM2IzMDA5ZGQ0MzU4OGE1MjVmOTFjMWY1MGFmZjQxNTI1ZDI4MTM4MjU2NCJ9"
+          "version": "repo-lines-v1:sha256:ab9a418c4f088239b7a57bb2ca9a7e7f104ce466b104f4384a14d739f8afadf8:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmM2NGVlYTczNDZiZTY4NzZlNTdkYjkyODFkMmM5M2U1ZjkwMWQ4MjUyOTFmZTNmNDMxNGVhN2Y2ZjlhOTk1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBkNjVhNTliYTNlY2QzY2E4YmE3NDcyYjYwZGQ2YmJmMTNmNDM3ZDEwM2QxZTk5MjlhMmY0ZTYwMDAzOWFhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDExMjgyZDQ2ZWEwYzUyNWVjZmIyMjk1YTRkNWM3ZTExNTdhNWY5ZTk5NGNiNDNkYTYxMzg3ZmZiNTZmMGJjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDcxZDIxYzI5MzM0N2QzNjc0ZTYwNDhmYjg5YjMyMTk4YTkyMGExNmUzYjdkMjg5ODRiYzVkZTNiNzBkZjY3OCJ9"
         }
       ]
     },
@@ -102,71 +110,167 @@
     },
     {
       "id": "claim_026721d089944377b3b157dbc4792456",
-      "statement": "When a scan cannot be fully covered by on-file batches, scan_barcode records the full package_size_grams as the OUT movement and returns status 'stock_mismatch' with the stock_shortfall; only full coverage returns 'completed'.",
+      "statement": "When a scan cannot be fully covered by on-file batches, scan_barcode records the full package_size_grams as OUT/SALE movements (one per batch touched, each carrying that batch_id) plus one final movement with batch_id=None for the shortfall, and returns status 'stock_mismatch' with the stock_shortfall; only full coverage returns 'completed'.",
       "evidence": [
         {
-          "resource": "repo://main.py#L90-L109",
-          "version": "repo-lines-v1:sha256:3fd82d9b62196fbd108cb808c131869e24465a848b7d6118199f94d136f015f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1NDA5ODE4YjRkMzkzYzVkNzg1ZGExOTQ2YzkyNGUzODVjMWRlNmQ5Y2EyYjY1ZTRkOGY5NzdhN2YwMDkxMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjQ3OWNjMjMwNDQwZmQ0MWU4MjI0MjE4Njc5Njk4NTU5ZDI4OTNiZDY3YjQzODBhZmFiODExYjM4YTU1YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzZTE4OTk2MTYzYTJlMmRjZmE5Njg1ZGQ2ZmM4YjgwZWNhYjRmZTliOWEwN2U4OWZkOWNkNGM0NTQ3YzhlNzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1OWM4MGE2MDM3MjFlZGViYmZkMDRiMDM2ZDU2NmFkMDMwZjY5MWM4NTgyNmIxMjcwNGU0OWY2MmU5OTIyOGYifQ"
+          "resource": "repo://main.py#L107-L132",
+          "version": "repo-lines-v1:sha256:185ce99f20ce4d975de43d77abc85346a3db4016f97f31a82457e23bb665c6c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxNGYzNzJiZDIxODFmNTMxMzBkYzJmYWRmNWRlMDMzODcyZmZlNmM3MzI5YjhiYWE3NzdhN2Y3MTYwZDM5MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjQ3OWNjMjMwNDQwZmQ0MWU4MjI0MjE4Njc5Njk4NTU5ZDI4OTNiZDY3YjQzODBhZmFiODExYjM4YTU1YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2YjhlYTQyOWU4ODQzZWZiZTY2NzAwZTdiODgzNDRmYTk4Mjk5Njc1YzNhMWYwZjc3NWNmMjQ3MzFkOGMwNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5MGE4MTMwZjAzNzgxMGI2NmI5YmI2MGVlMjczODhiMmNmZTk5ZWNlZTM2YWFjMWJmZDAyMTYwN2NiMmE1NzYifQ"
         }
       ]
     },
     {
       "id": "claim_e8ce592098d441e7bdc9c31815db9661",
-      "statement": "The four report endpoints in main.py (/reports/fefo-next, /reports/last7, /reports/stock-per-variety, /reports/expired-with-stock) bypass the ORM and run raw SQL via sqlalchemy.text(); each returns db.execute(...).mappings().all(), a list of plain dict RowMapping rows, and none declares a response_model, so there is no Pydantic validation or ORM serialization on those routes.",
+      "statement": "The five report endpoints in main.py (/reports/fefo-next, /reports/last7, /reports/stock-per-variety, /reports/expired-with-stock, /reports/waste) bypass the ORM and run raw SQL via sqlalchemy.text(); each returns db.execute(...).mappings().all(), a list of plain dict RowMapping rows, and none declares a response_model, so there is no Pydantic validation or ORM serialization on those routes.",
       "evidence": [
         {
-          "resource": "repo://main.py#L182-L239",
-          "version": "repo-lines-v1:sha256:4dccc92187306d67b8651a7168e249ba8c295bda5f857f376de0e758cb13950c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0Y2I2MDk2ZWFkZGVkNDkzYzQ4OTA0ZGMyM2QxOTgyODgyOTM5YTQ3MDE0MzRlZDJhMGEwNmU0NWVhMWY0NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5MWI4YzQyZTZiZmQ2MzE2MzA0YjJmMjMzZDk0YjJhNjRjOGUyZjcwZjFjZTk2OTgxNjliZTI4MmI4MGNkM2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4ODY5YzQzNGM5MmI3N2U0NTAyNTMyOTU3NjY2ZDEzNzQyYWVjZDcyOTE3NDgyMzlkMTBkODZhMmUzZTVjYzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIifQ"
-        },
-        {
-          "resource": "repo://main.py#L2-L3",
-          "version": "repo-lines-v1:sha256:fde96237b6a4b6f29be84e817827f1c8261db5a9496b85dc2c581abf429d97f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBkOGI5ZTcxYWVjZThkMWQ0Y2Q1NmRlM2NiZTI3N2NhMTRhYWE2ODQ0YmE4MGQ4MDg5NWJiMDNjZWM1NzE3OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjY3NjgxNjIxMTM2NWY4ZmQ1Yjk3NWNiMjI5ZmI3YWQzNGQ1MmRmMmY0ZGY1ZGU3ZTJlYjQxOTY2YmIyZGU0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjEsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDdlNDY5ZWQ0YTgyYzhkMzBlYTYzYjM1MjdlNmJhMzgyZDc0M2JlY2I2ZGNjMDVkNjkwYTk3OGYzNjdiNWI5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjVhZDdmOTM1NTlmM2JhOTdkOGNkOTU2OGExOWU3Y2ViYzljN2E3OGM0M2ZjZjE2NjUwMmMwN2EwZDVkY2VkNSJ9"
+          "resource": "repo://main.py#L307-L377",
+          "version": "repo-lines-v1:sha256:e93297e60fc48bf7dfe91f351c64e0a58d165f49d3bca28e85f62d2dc544153a:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0Y2I2MDk2ZWFkZGVkNDkzYzQ4OTA0ZGMyM2QxOTgyODgyOTM5YTQ3MDE0MzRlZDJhMGEwNmU0NWVhMWY0NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhZDNkZDQwM2UzM2E4NGIzMTMwOTVlN2NlNjhmNzNiMjFkMGUwMDBhYTIxYzlkMjNiMWUxYTNlMzMxNjUzNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhM2NmNTE5MjM1NGY3MTYxNWFjNTEwMzRiM2U5N2MyMGVkYTk5NjQzZmNhZjViYmU2ZDQxYWQ1OWJkMTIxNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_d61b5a0979ab431aaa51a3c3c2ec8349",
-      "statement": "The report queries use four distinct SQL patterns over varieties, batches, products, and stock_movements, all coalescing units_remaining and grams_remaining to normalize tracking modes: fefo-next takes min(expiry_date) per in-stock variety then joins back for that batch's remaining; last7 joins stock_movements to products and varieties and filters the last 7 days; stock-per-variety sums coalesced remaining with a left join so empty varieties show 0; expired-with-stock selects batches past expiry that still have remaining stock.",
+      "statement": "The report queries use five distinct SQL patterns over varieties, batches, products, and stock_movements; the stock queries coalesce units_remaining and grams_remaining to normalize tracking modes: fefo-next takes min(expiry_date) per variety with expiry_date >= current_date and remaining > 0, then joins back for that batch's remaining; last7 resolves the variety name via two left-join paths (batch_id -> batches -> varieties and barcode -> products -> varieties) coalesced as coalesce(vb.name, vp.name), and filters s.timestamp > now() - interval '7 days'; stock-per-variety sums coalesced remaining over a left join restricted to non-expired in-stock batches, so varieties with no sellable stock still appear with 0; expired-with-stock selects batches past expiry that still have remaining stock; waste sums s.grams over movements with s.reason='EXPIRED' joined through batches.",
       "evidence": [
         {
-          "resource": "repo://main.py#L184-L206",
-          "version": "repo-lines-v1:sha256:56f40f16c48c04c3b50928dea554a1fe1e26b69cd15a7fa1f62cd5d5dcf3cbb5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhNzI1YzE2ZWFlMzMzNThlZGU1MWM2NzVlODBmNzg2Mjc3YTc4YzY0NmM3ZDUzMjA3Y2UwMzE3NjVlMzA1NjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlMDBhMjEwODQxZDkxODEzOTk5YjAxMDUyNDE4ZWFhN2QyMGIzMjU3ZmM4YmNlNjY4MDMxNGNlOGRmMDFhZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0NGM0NmNmMmIzN2NlNzljMmFjYzNhNzZhZGI3NmZhZjU5Mzc1NTM4NzY0NTljNGU0OTQwZjZhNzM5MGYzYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5YmQ0Y2JmYWI1ZmUwN2RhYTViZGM3ZmYyOTM3Y2QzNDBjOWJjMDUyZjhhOGMwNjVjYzNkZTU2ZjY0MDRkY2EifQ"
+          "resource": "repo://main.py#L309-L332",
+          "version": "repo-lines-v1:sha256:c3100aa0d60c62ede3e2f400d37f89b7fa6aa7426c7453036c25a5e0baf53545:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhNzI1YzE2ZWFlMzMzNThlZGU1MWM2NzVlODBmNzg2Mjc3YTc4YzY0NmM3ZDUzMjA3Y2UwMzE3NjVlMzA1NjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkMTczM2JjNmIyNTc0Mzk1NzgxZmU1ZDdjNDUxMjA4ZDM5MWU4NjA3OGNiN2E0M2ZkMGM3NmY0OWNlODdmNmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0NGM0NmNmMmIzN2NlNzljMmFjYzNhNzZhZGI3NmZhZjU5Mzc1NTM4NzY0NTljNGU0OTQwZjZhNzM5MGYzYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllMzE0ZDdiNjI0ODc5Zjk5YWVkOGVhZWRhODZiYWE4OTg1NDEyMWNlNWEwNzg2ZTc5NGU5NmU2ZDk0MDI3NzgifQ"
         },
         {
-          "resource": "repo://main.py#L211-L217",
-          "version": "repo-lines-v1:sha256:8e3fd4c3249ce0311fb68324ac48350b3dd9a763b68dec12d218408bcc6041d3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg0NzBlYTE0ZDU2ZDhmZTc1MmYzNWE0ODBlYzc0YjI0Yzk1ZGZmNTJhYWEzNDE3YzlhOGQ4OTI3NGY0MGNmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDdiODAwNjgxNGE4ZWE0NTc5ZTE5MjRlMDQ3NTViNTA4YzNmYjI1YjRlYjA5MTI3OTliYjQ2OTFiYWRkNGQ1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWUzMTRkN2I2MjQ4NzlmOTlhZWQ4ZWFlZGE4NmJhYTg5ODU0MTIxY2U1YTA3ODZlNzk0ZTk2ZTZkOTQwMjc3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzg5YzIwNmIwYmFhYmQ5MDIwNzFmYmU2NDY4ODExZmU5YTU5YzQwNDJmZDRhNTZhMzZkMzNlYzE0MjI2NTgxYyJ9"
+          "resource": "repo://main.py#L336-L344",
+          "version": "repo-lines-v1:sha256:276b425c6ed62e8af4c37f7e4b7c81b70744a60f72a3c7ca30515879fea667f6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY1OTJhMDBhOGUxNTg4Y2QyMTYxYmViZDczZTc4ZWI1MmIxZDYzNzYwMDMyYmM5NzU5NjAzYTcyYjMyZjdjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDdiODAwNjgxNGE4ZWE0NTc5ZTE5MjRlMDQ3NTViNTA4YzNmYjI1YjRlYjA5MTI3OTliYjQ2OTFiYWRkNGQ1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWUzMTRkN2I2MjQ4NzlmOTlhZWQ4ZWFlZGE4NmJhYTg5ODU0MTIxY2U1YTA3ODZlNzk0ZTk2ZTZkOTQwMjc3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzg5YzIwNmIwYmFhYmQ5MDIwNzFmYmU2NDY4ODExZmU5YTU5YzQwNDJmZDRhNTZhMzZkMzNlYzE0MjI2NTgxYyJ9"
         },
         {
-          "resource": "repo://main.py#L222-L227",
-          "version": "repo-lines-v1:sha256:2b346f39941ddb0f60faad5e050a903864ccff4a2052d79455a5d11934e3d226:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGU1ODlmM2ZjNDNmMmE3ZTA5ODNkY2VlMjgxZDg4NTgxNGI2ZjI4NzQ3ZjEzNjZjMGFmMjJhODBlMzViNzkxYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjNkMDdmNDlhMzZkYzk4ZDM3NzBlM2YxNWFiZDM4MDg4MWQwYjNmOThiNjM1ZDk3NjRlZTIyMjk2YjY4MWM0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWE2N2VlMmU3NzUxYzc4NTA2YzQ0YzFmMGU1MjE3MmUyMTQ3OWQyYmI1MDk2NjFiOWU1MDVlMzg3NWVhMmQ3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTFmMmY3OWNjN2IwYjliYzJiZDRlM2UzZmVkNWU0Mzc1ZTAzMmY3ODIzN2Q4ZWI5NDBmNDQxZjA1MjIwMmNhMyJ9"
+          "resource": "repo://main.py#L349-L354",
+          "version": "repo-lines-v1:sha256:17a709b7c6c5b0a34e69ec11910c38a27d811f0cc898761ff4be04209a01cebe:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGU1ODlmM2ZjNDNmMmE3ZTA5ODNkY2VlMjgxZDg4NTgxNGI2ZjI4NzQ3ZjEzNjZjMGFmMjJhODBlMzViNzkxYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjNkMDdmNDlhMzZkYzk4ZDM3NzBlM2YxNWFiZDM4MDg4MWQwYjNmOThiNjM1ZDk3NjRlZTIyMjk2YjY4MWM0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWE2N2VlMmU3NzUxYzc4NTA2YzQ0YzFmMGU1MjE3MmUyMTQ3OWQyYmI1MDk2NjFiOWU1MDVlMzg3NWVhMmQ3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTFmMmY3OWNjN2IwYjliYzJiZDRlM2UzZmVkNWU0Mzc1ZTAzMmY3ODIzN2Q4ZWI5NDBmNDQxZjA1MjIwMmNhMyJ9"
         },
         {
-          "resource": "repo://main.py#L232-L238",
-          "version": "repo-lines-v1:sha256:715dd9b75302ba8a8fe263e95fac4ae48077cc424338b008ac824650741f6f8d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzhiZWNjZDc4OTJmNDA2OWMxZTVlMDY2MGVhMDIxMGYyYTljNWNjM2EyNGVhMmExODAxYjhlZGNiMzg2ZTA0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDdiODAwNjgxNGE4ZWE0NTc5ZTE5MjRlMDQ3NTViNTA4YzNmYjI1YjRlYjA5MTI3OTliYjQ2OTFiYWRkNGQ1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzE4NTI1OTI3YTE3MjFkYTQyYjFmZDRiZjBhM2E4YmIwMGExNTQ1MWVlZGU3MDE3NWU1OWYyOWU3ZDkyOTgxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzQzMWE4N2ZhYTI4Mzg3ZWYxYWQwYzY3M2M2ZTFhYWFiYzQxYjM1M2FiZDRiOTM4NTg3MmJmM2FiN2VjOTFjYyJ9"
+          "resource": "repo://main.py#L359-L365",
+          "version": "repo-lines-v1:sha256:dec4892a7ca61d8d0690ca424b308f18a8ef5b4205e899389cf849faa4e24b75:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzhiZWNjZDc4OTJmNDA2OWMxZTVlMDY2MGVhMDIxMGYyYTljNWNjM2EyNGVhMmExODAxYjhlZGNiMzg2ZTA0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDdiODAwNjgxNGE4ZWE0NTc5ZTE5MjRlMDQ3NTViNTA4YzNmYjI1YjRlYjA5MTI3OTliYjQ2OTFiYWRkNGQ1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzE4NTI1OTI3YTE3MjFkYTQyYjFmZDRiZjBhM2E4YmIwMGExNTQ1MWVlZGU3MDE3NWU1OWYyOWU3ZDkyOTgxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjJiYTExMDgyODJjYWZkZWI0OTg5YWU5NTFhYTJmMTk2MDEyYTA1OTYxZDgzYTM3MjM0MjdmMTg2NjA2ZmE1MiJ9"
+        },
+        {
+          "resource": "repo://main.py#L370-L377",
+          "version": "repo-lines-v1:sha256:70677722c78244f6fc6b8af91ca827c664acbf857f143de53ffb1a472f33bbcd:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE2OGYyNWJiNTA0MWEzYTU3M2RhODViNjFhNzgxZTk2MDhjNjRlMTkxOGVkNTk4ODM4MjdkYTRlY2RhN2YxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGFkM2RkNDAzZTMzYTg0YjMxMzA5NWU3Y2U2OGY3M2IyMWQwZTAwMGFhMjFjOWQyM2IxZTFhM2UzMzE2NTM3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDI5MmI0MDkyNmRkYTQyZWU3ZTBkMzE2NzdiN2Y1NWI1N2NiYzJmMmIwOGU2YzU2NTBlOTNiZmZmZWI0ZTA4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     },
     {
-      "id": "claim_da513b6f2afa4b36b281819d76e4801c",
-      "statement": "StockMovement's timestamp column is named received_at in the ORM model (models.py line 45), but scripts/low_stock.py filters on StockMovement.timestamp and the /reports/last7 SQL selects and filters on s.timestamp — a known discrepancy where two consumers reference a column name absent from the ORM model, so reconciliation of either side must update the other to keep the affected query working.",
+      "id": "claim_41244bd970964110972cffa446b22af2",
+      "statement": "StockMovement's timestamp column is named timestamp in the ORM, distinct from Batch.received_at; scripts/low_stock.py filters StockMovement.timestamp and the /reports/last7 SQL selects, filters, and orders on s.timestamp, so all consumers agree on that name and any rename must update every consumer in the same change.",
       "evidence": [
         {
-          "resource": "repo://main.py#L211-L216",
-          "version": "repo-lines-v1:sha256:69230ef479686e653a763bc4d68a7c14f512b841b8dc616c05cf7813d9387c53:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg0NzBlYTE0ZDU2ZDhmZTc1MmYzNWE0ODBlYzc0YjI0Yzk1ZGZmNTJhYWEzNDE3YzlhOGQ4OTI3NGY0MGNmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTk1ZGViZDUzM2YzOGFlYzUwYTRmN2U2MWJjY2VlY2M0ODNjOWQzNWMyZWZlNjI0Y2M3MjA0NTBkODIyZGY1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWUzMTRkN2I2MjQ4NzlmOTlhZWQ4ZWFlZGE4NmJhYTg5ODU0MTIxY2U1YTA3ODZlNzk0ZTk2ZTZkOTQwMjc3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTQzMjE0MDg5NWM2MTRlZjAwNjc2NzY2MzMzZDgyZmViZjhmZDUwNGM2YTRkNzYzNjBhMDNlMWZmOGQwNTBiNiJ9"
+          "resource": "repo://main.py#L336-L343",
+          "version": "repo-lines-v1:sha256:18594c802a119da64e0b787159df286ae4e87100a4c3d112bbc3a5be2e627916:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY1OTJhMDBhOGUxNTg4Y2QyMTYxYmViZDczZTc4ZWI1MmIxZDYzNzYwMDMyYmM5NzU5NjAzYTcyYjMyZjdjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTk1ZGViZDUzM2YzOGFlYzUwYTRmN2U2MWJjY2VlY2M0ODNjOWQzNWMyZWZlNjI0Y2M3MjA0NTBkODIyZGY1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWUzMTRkN2I2MjQ4NzlmOTlhZWQ4ZWFlZGE4NmJhYTg5ODU0MTIxY2U1YTA3ODZlNzk0ZTk2ZTZkOTQwMjc3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTQzMjE0MDg5NWM2MTRlZjAwNjc2NzY2MzMzZDgyZmViZjhmZDUwNGM2YTRkNzYzNjBhMDNlMWZmOGQwNTBiNiJ9"
         },
         {
-          "resource": "repo://models.py#L45-L45",
-          "version": "repo-lines-v1:sha256:66a75fe51b252608aa3cc239f74ec33fa2192a349d123e3a494d7dee65c0f0ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjZhNzVmZTUxYjI1MjYwOGFhM2NjMjM5Zjc0ZWMzM2ZhMjE5MmEzNDlkMTIzZTNhNDk0ZDdkZWU2NWMwZjBlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjZhNzVmZTUxYjI1MjYwOGFhM2NjMjM5Zjc0ZWMzM2ZhMjE5MmEzNDlkMTIzZTNhNDk0ZDdkZWU2NWMwZjBlYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTIxN2E3NDQ0YjI0OGNhMmUyNmM3MDYxNWIxNzYwNTFmM2Y3MTI5MWEyNmY1YTQwMjRjMTRhNGE3MzliOTY0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://models.py#L44-L53",
+          "version": "repo-lines-v1:sha256:061e59f90250d07679768b9313d406f23ffdce6f45c6408ce858285811e9bcde:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MTdkMjAwYjY1ZDhiODg5MGZlNzdhMjYzMTQ1ZjRjMTg2MDQyMmE4NzBkNTU0MDVmN2QwM2ZhOTc0ZGIzZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlNTc0NGU2ODc2OWE2YzE5MDE0ZmJjNjdlMTE1ODZiNDJhYjBlZDczMWY3MGFjNzcxOWVhNGM4ZjE1OGJjYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4MTljOTQ0NDk3MGEwODBlNTgzNTQ3MDYzZDRmMjMwNWZjMzBjMTQzMzJlNTA5MWQzZGFhZGZkYjhmOTUwMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://scripts/low_stock.py#L14-L14",
-          "version": "repo-lines-v1:sha256:02b711177530072248911b1abe151250275c48c4631a6fb8dcfd507f42eee648:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDJiNzExMTc3NTMwMDcyMjQ4OTExYjFhYmUxNTEyNTAyNzVjNDhjNDYzMWE2ZmI4ZGNmZDUwN2Y0MmVlZTY0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDJiNzExMTc3NTMwMDcyMjQ4OTExYjFhYmUxNTEyNTAyNzVjNDhjNDYzMWE2ZmI4ZGNmZDUwN2Y0MmVlZTY0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODFkZTUxNzUzMDMwZmNiYmFlODZlNmQ1Nzg5OGZhYzNjYWZmMzJmOTA5ZmQ3NDY2MWZmNzMxOTYwNGM2ZDUzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWViM2QzZDE0ZGIxMGNkYWJkZWE2MmExZjk3MWFmNGUxYzNiZWFhYTBiOTBmMDgxNGE3ZWZjZGZhM2ZiMzRjZSJ9"
+          "version": "repo-lines-v1:sha256:33dcb28f82c3c48895369c37c321bbf30b4e0a55eca3dba6cc6b0ae2c1351538:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzNkY2IyOGY4MmMzYzQ4ODk1MzY5YzM3YzMyMWJiZjMwYjRlMGE1NWVjYTNkYmE2Y2M2YjBhZTJjMTM1MTUzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzNkY2IyOGY4MmMzYzQ4ODk1MzY5YzM3YzMyMWJiZjMwYjRlMGE1NWVjYTNkYmE2Y2M2YjBhZTJjMTM1MTUzOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODFkZTUxNzUzMDMwZmNiYmFlODZlNmQ1Nzg5OGZhYzNjYWZmMzJmOTA5ZmQ3NDY2MWZmNzMxOTYwNGM2ZDUzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWViM2QzZDE0ZGIxMGNkYWJkZWE2MmExZjk3MWFmNGUxYzNiZWFhYTBiOTBmMDgxNGE3ZWZjZGZhM2ZiMzRjZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8039cd946b304a338cd08d0bdf04416a",
+      "statement": "The stock_movements table is an append-only ledger: no endpoint updates or deletes movements, and the non-nullable Reason enum (SALE/RESTOCK/CORRECTION/EXPIRED) is what disambiguates same-direction entries — e.g. /reports/waste identifies write-offs by s.reason='EXPIRED' rather than by direction.",
+      "evidence": [
+        {
+          "resource": "repo://main.py#L370-L377",
+          "version": "repo-lines-v1:sha256:70677722c78244f6fc6b8af91ca827c664acbf857f143de53ffb1a472f33bbcd:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE2OGYyNWJiNTA0MWEzYTU3M2RhODViNjFhNzgxZTk2MDhjNjRlMTkxOGVkNTk4ODM4MjdkYTRlY2RhN2YxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGFkM2RkNDAzZTMzYTg0YjMxMzA5NWU3Y2U2OGY3M2IyMWQwZTAwMGFhMjFjOWQyM2IxZTFhM2UzMzE2NTM3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDI5MmI0MDkyNmRkYTQyZWU3ZTBkMzE2NzdiN2Y1NWI1N2NiYzJmMmIwOGU2YzU2NTBlOTNiZmZmZWI0ZTA4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://models.py#L10-L14",
+          "version": "repo-lines-v1:sha256:b2e7857f133940c2d3181bf40bfc3a97d4a8d4a2d523992510d3e2f1808302e6:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjc0ZmI5NDRiMzgxZmQwMDc5ZDJlN2ExNDhkZDk3OTRhY2RmNjY4NDA4ZWRjMTA1MGZkNTAyMGNiZGYwYmJiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjZTgyZjhmMDg4Zjg2OTFhOWQwYjgwZmNkMjM5ZDMyNGQ4YzZiNmU3ZjE3ZjNlMzUyODU5YjZmNjdiMTI0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWQxNTgzYTFiMjEzZmE2MWI1NWQ4MjcyMDhlYWY5OGQ4ZTUyOWUxNmRmYWVlZTM5MzgwZjk0YWJjMWM0ZjU4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDI4NTc1NGM4NzllZmMxYzUzNjYzM2IzMDA5ZGQ0MzU4OGE1MjVmOTFjMWY1MGFmZjQxNTI1ZDI4MTM4MjU2NCJ9"
+        },
+        {
+          "resource": "repo://models.py#L44-L53",
+          "version": "repo-lines-v1:sha256:061e59f90250d07679768b9313d406f23ffdce6f45c6408ce858285811e9bcde:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MTdkMjAwYjY1ZDhiODg5MGZlNzdhMjYzMTQ1ZjRjMTg2MDQyMmE4NzBkNTU0MDVmN2QwM2ZhOTc0ZGIzZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlNTc0NGU2ODc2OWE2YzE5MDE0ZmJjNjdlMTE1ODZiNDJhYjBlZDczMWY3MGFjNzcxOWVhNGM4ZjE1OGJjYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4MTljOTQ0NDk3MGEwODBlNTgzNTQ3MDYzZDRmMjMwNWZjMzBjMTQzMzJlNTA5MWQzZGFhZGZkYjhmOTUwMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc30adad30414ff1a95997fd01b254aa",
+      "statement": "Batches are sellable only while expiry_date >= today: all consumption queries exclude expired batches, but expired stock remains visible via /batches and /reports/expired-with-stock for write-off; the discard endpoint zeroes a batch and writes an OUT/EXPIRED movement but refuses with 409 batches that are not yet expired or already empty; the frontend mirrors both rules by showing a Discard button only for past-expiry batches and counting only sellable stock in variety totals.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/App.jsx#L52-L58",
+          "version": "repo-lines-v1:sha256:4cdfa34d95f0c6df7b2aa6468ad7b8af4a6ea04ed4e80872d83363f4e139a733:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQ0OGI2ZDI4Y2E0NjY3N2VhMWNkNDQxZTJlYjkyYTExZDJhZTVjMDc4Zjg2ODI2ZjcyNDA2ZjRmYzNlZjM1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdiOGMxMDg1Zjk1YTFhZmFiZTVkMTUyYWQ1OGRiOWRjMjYzMzZjMTIxOGUyYjg0MGFlN2FkODI2YTBkNTc0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDlkMzUwNmQ2MjliNDYxNjIwMDA3ZWRjMWJlMTZkNmY3ODk1OGFmMTA2NWI3YjA4NzlmODI2NDc0NzZjMmVkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2M4YjM1MjU3Y2E5NjVlNWVlMmVjYjcyZTMyZGExNTc4N2U1YTQyODZmOTIzNGMxYWNjMDFlODBiZDBlOGRmMCJ9"
+        },
+        {
+          "resource": "repo://frontend/src/App.jsx#L84-L91",
+          "version": "repo-lines-v1:sha256:e33833b865f6f583396c29ed9c0fe2816d709db7ff4ea944261aea9bbd3c7130:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjE4NjBkM2ExYWE0NTVhMTJhODFhNzg1NTI4YmZkZjAzYjMzMzg0NmRhZTAxMzVmMjM5YjViOWNmNDAwM2RhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2YyNzdlMmUzMDA5ODFkOWRiMTEwYjdjOWNhM2EzYjY0MzA2YmNkMTI2YTQ1ZGY5MDQ3MmFhZDU0ZTcyNzQwMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWNlMWZiOTFmNTRjMTA1ZTAyNDlmNWQ1NjI5NWUxODczYTY4ODU0NzJiOTg0MDA4M2JjOGM0OWQ2MmE2ODU5YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjllYjc3NTlhODkzYjEwYzE1NzE4YmM4ZWIxOGVlZjJjNzI1MDIyOTY5ZjM0OWRjMjJmZjQ0YmVjYjYwZTM0ZiJ9"
+        },
+        {
+          "resource": "repo://main.py#L217-L231",
+          "version": "repo-lines-v1:sha256:7465351c1e6c34c4a175cc52712505b6667bc0f3dcf467629217efd9ffcac304:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwN2EwM2RhOTEyMzM2ZDkwOGVmYzUxZDU5MTA1ZDIzMTA2M2Y5M2M2ZDE1YjUwMTc5NDQxYjY1MDY0ZWZiYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwYjg0ZTc1YmFkYWUzYzMwYjg0MGYyODE1OWVlODI4ZjFhY2ViZjFjYWJmNWU0MDE1N2IyMzEzMGYwMDNkYTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4ODY5YzQzNGM5MmI3N2U0NTAyNTMyOTU3NjY2ZDEzNzQyYWVjZDcyOTE3NDgyMzlkMTBkODZhMmUzZTVjYzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyNzRhOTUwNWVlZmUxYmI0OTRjZjE0MDA3NTI5ZDFkMDM5MjRmOTdiOWU3NDllNmU2OTYxMDVjMzc1ZjQ1ODUifQ"
+        },
+        {
+          "resource": "repo://main.py#L85-L86",
+          "version": "repo-lines-v1:sha256:b6bf4e55f23f27ad007d2f0a6432b79fb17bed05abbb20141e7ed4715c53786b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY0MWMyMjNlZTU3YjFkZjEzYjAyNjczNTc1M2IzZGQxMTY1MWI5ZjUwZWI0YjJmMjc3NzQ2NzFhY2I2MDdiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGY2OThiODUzOTY1ODVhNGEwNjhkM2U2ZGY4OGQ0MmJjMjk4YzVlNDE4YzMzMDc5MjVmZWIzY2VmYzJkMDhmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2ViMjhlMTE0NmI0MDY5NmYzNmJmMzU0NmMzODg3NzJmZWIyOGI3N2Y0ZmMwNmZlZmE0MTFiMTg3MDUwZTJmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYThmMDcyOWQxM2I3ZThiYWJjYjZmODkwYmM3MDdkZjA4MDUxNjUzZGQyNGM2YTM5ODBjYjhlM2RhOGI0YTk4OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_14cc2be537454992ba1ca5a41ec2f37f",
+      "statement": "TrackingType is serialized differently by the two API surfaces: ORM/Pydantic endpoints return the enum value ('weight'/'units'), which the frontend compares against literally, while the raw-SQL report endpoints return the value as stored in the database — the enum name ('WEIGHT'/'UNITS') — and Reports.jsx normalizes it with String(row.tracking_type).toLowerCase() === 'weight'. Direction and Reason need no such normalization because their member names equal their values.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/App.jsx#L40-L42",
+          "version": "repo-lines-v1:sha256:3038c12d4d3b7cf54f76634f434b46a3e7035883de60a2e1fab36b52dd4e3f0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2U4ZGQ3NmIwOTJhZTUzYzY4ZTJkYzUwZmY3N2E0OGJjNDMwNGE4ZDczNjg3YTFmNDg1N2FhODIwOWQ3NTk0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTkyM2VjM2JhYzlhZWI2YWYxZTIwYTY1ZTNmMGRkYTRmMDM2ZWY2ODAwZTFjNDY5NjBhOTI5NmM1YzU0ODNlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNhNjJjOGJlZWU3YjJjZTkwMDJlMTY3MTA1MGMzMTU1NzRlYTBmMjE2ZmY2OGJlMWZmYjBlOGRmNjRlMmFlNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmFiMDA4YzkzMzlhMmU1NGYxNmVhOGU0YWQzMTM1YzFmYTFiMTdlNGRmNDYyZWNhNDAxYWQ2NDAxNzljYWZkOSJ9"
+        },
+        {
+          "resource": "repo://frontend/src/Reports.jsx#L61-L64",
+          "version": "repo-lines-v1:sha256:b4a9eaa9e7f21a9d60cadaf71f694b71e1e3cb9e39aed7dbfc2ceb54efb15d61:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODYwMzBhODgzZWE4MmQwMDM0ZTg1OGE1OTIxODBjNDZjOTdlMmZiYmVjZjNhMDUyYjZhNGE3MWYyYmJkOWVlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMThhOTE3NTk3MmZlMTVlMmE5NjQxYWIxMzFmNTcxZTZjN2NhYmNhMDY4Mzc2MmViYTVmMjM1M2U0ODNjM2Q1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTE3Zjg3ZDdkMGUxYzA2NjJkNDIxZTczODAwZTAwZDk0OGI5MjQ0OTUwNGQ4NzYyMjlmODlhMTczYTVlNGVkMSJ9"
+        },
+        {
+          "resource": "repo://models.py#L6-L18",
+          "version": "repo-lines-v1:sha256:15b3e68b5847108267f915b65882d98638b54b6b06bdbf7587df748a51cc1474:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjNjRlZWE3MzQ2YmU2ODc2ZTU3ZGI5MjgxZDJjOTNlNWY5MDFkODI1MjkxZmUzZjQzMTRlYTdmNmY5YTk5NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1OWVkZTU0MzcyM2FmMzk5NWQ3YjQ0M2FiMTZiODlmMGIwNmFlMzc5M2RmNTZiOGYwNTFjZDllNmU2YTcxZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxMTI4MmQ0NmVhMGM1MjVlY2ZiMjI5NWE0ZDVjN2UxMTU3YTVmOWU5OTRjYjQzZGE2MTM4N2ZmYjU2ZjBiYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0MmQxYjE5NzJhYWIwODI5YTVmMDkwZGQyOTUyNTVjM2NlYmJmZWQxNjEyOTAyOTk3YTUyMmNlMjdjZmRiMzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_13c51a2dd8774212a3373c4bafee1535",
+      "statement": "correct is a recount reconciliation per batch: a counted value above the batch's remaining stock writes an IN/CORRECTION movement of the difference, a lower value writes an OUT/CORRECTION movement, equal counts are rejected with 409 and negative counts with 400; the batch's remaining is then set to the counted value in both branches.",
+      "evidence": [
+        {
+          "resource": "repo://main.py#L245-L301",
+          "version": "repo-lines-v1:sha256:4f12160b531e94ef9a726f352f7f618b548cf034038989c9550e5060c3c55fbb:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NmM3ZmQwZDNkY2Y2NzNhMWQxZjZjNTgxMWZhNTA5YjllOGZmM2I1MDNmMGRmMzZlNTgxNTE4ZDdkNWQyNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0N2YwYzkwZTEzN2MxYzAxMmRjY2RhZjAzNjE1NzE2MGE3NTEzOGQzMGE0NWY2NWMzYzViNjkyNmVlMWE4ZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0MGM1YWNmMzIwYmJlMTdmMWY2MTY3YzlkNjRiMDMxODYxNzY0OWM5NzZiN2U2YzQzYTUzMjI3ZmM0ZTJiNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhNGRiNGI0ODk2YjkyZjdmMjQ3YTYwZjM5MjNiM2Q1MjU2NDJkNWNmZjYzMmVmYmEwNDU3Zjc4MzZlMjU5ZDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d2c7b9d47db4046988521362b3c659b",
+      "statement": "manual_deduct never writes a null-batch shortfall movement: its weight path deducts whatever the batches can cover and always returns 'completed', while its unit path returns 'stock_mismatch' when demand exceeded available units — unlike scan_barcode, which logs the shortfall as a batch_id=None SALE movement.",
+      "evidence": [
+        {
+          "resource": "repo://main.py#L111-L119",
+          "version": "repo-lines-v1:sha256:e85949351375f4028f75c4ec7d24e1cd91188e7dae142bda36f0e491a146cc33:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmIzNGJhMTliZWZjZWZhYzI3NmRiNjliOTU5MzcwNGNjZmVjZmVmMmI4ZTE0ZDgwYTMyNWZkMjc5ODUyNGE4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdjMDI0Y2Y0NmIxZjkzMjcwYWYwM2M3MTk2ODc0YjdlNjY4ZmU2NzBkOWViYTI2OTVlMjkzMTkwYzJjMjdjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWFkZTk1MmNlNTg0ZmI3MGY3MmYyMjU1MjY1ODUyYjczNzBlNWJlMTU0ZTFkYjhjNWUzYmQ3ZTMyNTkzZWVjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWMzYmFiOWZjZWQwYjRlZTY1ZTc1NWY5MjFhMjJjMWVhNTU4N2VlNjNmOWU4NjdiMGRlNGE0YmI0ZTRhOGYzOCJ9"
+        },
+        {
+          "resource": "repo://main.py#L152-L215",
+          "version": "repo-lines-v1:sha256:3fc9b51fa7bda6d1ce88267dad91503365e893222d0610813872ca7f1f3fa6a0:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MTEzMmY0ZmYxZTc0MWZkOTdkYTFjZTMwODJkYTk0NWE5ZGNmZDIxODQ5ZmIxMDlhNjY5Y2NlYjM0OGE2ODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxODRlZjZmZTFmODAyNTU3ZTBkMjlhMGY5YjRiODk1YTJhYjA1NWFiMGY1MGViZmVhYjRhZDcwOTM5NjMzYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiNGVlOTI0NDM0YzUwMGFkOTVlYzFhOGEwYjk2ZTQ1MzZlNjg2OWFhMTg1MTc0ZjYyMGRkZDdhZDViODM2NzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4fe1c6bc6a414b44b2c623a6b9522191",
+      "statement": "scripts/low_stock.py projects stock-outs from the ledger: it sums movement.grams over the last week of SALE movements per variety (inner-joined to Batch via batch_id, so null-batch shortfall movements are excluded), sums each variety's remaining across its batches by tracking type, computes days_left = remaining*7/consumed, flags varieties projected under 5 days, and emails them via Gmail SMTP using the GMAIL_ADDRESS/GMAIL_PASSWORD environment variables; varieties with zero recent consumption are skipped.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/low_stock.py#L11-L38",
+          "version": "repo-lines-v1:sha256:2881d4a00ebf3a857b9c7de3ce42d49673a5eadec2e8ff76f10458615354f64c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2N2I5YjY0ZTU5NzEwNTNkM2RiZmZjODY1MTY5ZjU1YTc4N2UzYTM5NGMwMjExMmVhODAxZWNiNWI2YTNhMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YmQ1NTc4YjBkYTRlOWVmYWIzZmUxODY1MDQwNTMyZTY1NTk4OGRiYWY5MjBlNzNkYWUzOGU3NjcxMTJjM2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwMjI4MzcyMmVmNmZkNmQzMWQwNDBkOTQ4OWU0NzlkZDRiMGVmMTlmYzM5ZmVmNjY5NjE2ODYxNzNkNzk1Y2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljYzBkZTFkM2NkMmYyYTQ0N2JjNTg4OTYwZmFlMDQ4NGJlZTUyZjVmYjJkMjBkNmZiYjU3ZDNhZDJkNjkyZmMifQ"
+        },
+        {
+          "resource": "repo://scripts/low_stock.py#L43-L50",
+          "version": "repo-lines-v1:sha256:09a2a75c078d1dfaa4060162f555209bed6ee3342d3cc17010c93a2065c4c41b:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzRmOTJhMTZjYjFjOThhNWI5ODY3MjhkODI1OTIzZDMxYmEzMWZkMTdiNDRkYWUzNGIzYzFkY2RmYmUyZmRjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGY4MTEzZWQ4Y2Y4ZDAxOThiYzQ5MWYwNGUwNzlhYTMzNTQ1MmZkOWIxYTI0MjVjMWE3MDBiMTlkZGM1MzdhMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjNlNDhlM2QwNmIzYWU3NzY0OWMzYWU2MWRlZGUwNjc1YjhmZDUyMmMxYzkwYTkwMDQ3OGExYmUwNGMwZjk1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGUxNWQwZjU3YjU1ODUxNTk2YWZlMWJiZGY1OGJhOTI3Y2VhYTkwYzIzYTE0ZjQ3NjM1ODUyNDJkNGFiYjczYiJ9"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.6.1",
-    "at": "2026-10-01T12:43:49.948Z"
+    "by": "openwiki/0.7.1",
+    "at": "2026-12-02T01:39:54.009Z"
   }
 }

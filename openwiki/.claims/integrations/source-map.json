@@ -1,22 +1,30 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3acb442da1daa942f4e8ada2b568db637f6a26193c089ae1ec42c7cd288c75fd",
+  "pageVersion": "sha256:ca519c64f7a861872e78752c735efd1d63f0b9ca72169aa185b45dc7467ed7e0",
   "claims": [
     {
       "id": "claim_f04b9026704c466bb61bcd44001e9fb9",
-      "statement": "main.py is the FastAPI app entrypoint: it defines the /varieties, /products, /batches, /scan, and /deduct endpoints plus four raw-SQL report endpoints (/reports/stock-per-variety, /reports/fefo-next, /reports/expired-with-stock, /reports/last7), implements FIFO/expiry-ordered stock deduction for both weight and unit tracking, and serves the built frontend via app.frontend().",
+      "statement": "main.py is the FastAPI app entrypoint: it defines the /varieties, /products, /batches, /scan, /deduct, /batches/{batch_id}/discard, and /batches/{batch_id}/correct endpoints plus five raw-SQL report endpoints (/reports/stock-per-variety, /reports/fefo-next, /reports/expired-with-stock, /reports/waste, /reports/last7), implements FIFO/expiry-ordered stock deduction for both weight and unit tracking, and serves the built frontend via app.frontend(\"/\", directory=\"frontend/dist\").",
       "evidence": [
         {
-          "resource": "repo://main.py#L1-L18",
-          "version": "repo-lines-v1:sha256:4038274aa9689f17040ecc72b02d165e4a41bf53f31740b4ef52bf3a273b9ef8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3ZTQ2OWVkNGE4MmM4ZDMwZWE2M2IzNTI3ZTZiYTM4MmQ3NDNiZWNiNmRjYzA1ZDY5MGE5NzhmMzY3YjViOTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1MTM2MTVhYjE3OTEwNDU1YzBkMDI1OTFmZDQwODgwNDY2YzFlOWVkYWVjNmM2NTA3YjUxMWZkMWRiMmFmNWMifQ"
+          "resource": "repo://main.py#L152-L215",
+          "version": "repo-lines-v1:sha256:3fc9b51fa7bda6d1ce88267dad91503365e893222d0610813872ca7f1f3fa6a0:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MTEzMmY0ZmYxZTc0MWZkOTdkYTFjZTMwODJkYTk0NWE5ZGNmZDIxODQ5ZmIxMDlhNjY5Y2NlYjM0OGE2ODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxODRlZjZmZTFmODAyNTU3ZTBkMjlhMGY5YjRiODk1YTJhYjA1NWFiMGY1MGViZmVhYjRhZDcwOTM5NjMzYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiNGVlOTI0NDM0YzUwMGFkOTVlYzFhOGEwYjk2ZTQ1MzZlNjg2OWFhMTg1MTc0ZjYyMGRkZDdhZDViODM2NzQifQ"
         },
         {
-          "resource": "repo://main.py#L127-L181",
-          "version": "repo-lines-v1:sha256:49c3d97d2a5586e4a84e643d205c9c02a986c1e531db7b87d26a0a20c398ee19:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MTEzMmY0ZmYxZTc0MWZkOTdkYTFjZTMwODJkYTk0NWE5ZGNmZDIxODQ5ZmIxMDlhNjY5Y2NlYjM0OGE2ODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxODRlZjZmZTFmODAyNTU3ZTBkMjlhMGY5YjRiODk1YTJhYjA1NWFiMGY1MGViZmVhYjRhZDcwOTM5NjMzYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczYjVjZjk3MDAxZTQ4YjdhZDg0MWUwYWUxNjc2ZTliMWQ4YzY2YjdiMjUwZjg4ZGU0MjJjZWEwNDAwYzY4NWYifQ"
+          "resource": "repo://main.py#L18-L18",
+          "version": "repo-lines-v1:sha256:b540061c89ec5e121a1e981bd149a3c05351d938475025b84ff639c16abadb23:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjU0MDA2MWM4OWVjNWUxMjFhMWU5ODFiZDE0OWEzYzA1MzUxZDkzODQ3NTAyNWI4NGZmNjM5YzE2YWJhZGIyMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjU0MDA2MWM4OWVjNWUxMjFhMWU5ODFiZDE0OWEzYzA1MzUxZDkzODQ3NTAyNWI4NGZmNjM5YzE2YWJhZGIyMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmU2NTE0NTM5ZDliNmM3MmE4YjIxOGZiYzg1NGEzZGE3MDU3YzYxNWVkMWNjODg4ZmNjN2EzZDQ5MzVjY2QzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTEwYTkyOGQxZDA0MzRhNzQ3MzU1MzkyMWU1Y2U3OGZmMGI0MjAyYTk1Mzk4MDJlOGMyMTU4ZmNiMTYwMGRmOCJ9"
         },
         {
-          "resource": "repo://main.py#L182-L239",
-          "version": "repo-lines-v1:sha256:4dccc92187306d67b8651a7168e249ba8c295bda5f857f376de0e758cb13950c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0Y2I2MDk2ZWFkZGVkNDkzYzQ4OTA0ZGMyM2QxOTgyODgyOTM5YTQ3MDE0MzRlZDJhMGEwNmU0NWVhMWY0NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5MWI4YzQyZTZiZmQ2MzE2MzA0YjJmMjMzZDk0YjJhNjRjOGUyZjcwZjFjZTk2OTgxNjliZTI4MmI4MGNkM2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4ODY5YzQzNGM5MmI3N2U0NTAyNTMyOTU3NjY2ZDEzNzQyYWVjZDcyOTE3NDgyMzlkMTBkODZhMmUzZTVjYzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIifQ"
+          "resource": "repo://main.py#L20-L74",
+          "version": "repo-lines-v1:sha256:b06b1be6690ef87973c8e3ba7fdce88f91af520f9ea35309a6f0a204e0b4c8d1:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYjQ3NDAwM2QyMGQyOTljYzExMTJiN2ZmNzJjNjQ4MDBkYzgyYmZkMzE4ZTZiNGNjOTliMzA4N2RhOTZlOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5NGQ3MGE2MDM3NDRmY2U1MjVlOTUxZjFkNGY3NzYyYWMzNDlmNTgxZmFhZmVjZWEzMmRiYzg2MjQ3ODY4YmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0ZjEzOWZjZjlkNjgwNjZiMGQ0NDU5MTlhYzdkNTUyZDE3NDhhOTYwOWE2YzEzN2JiY2Q2OGJjYTBhMTMzNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1NTc1MmY3YjUyMDZhOTMzMmE3YTllNWNjYjk2MTIzNjNlMjgxMWY0OTU3ZDUyNDZlMTk2OTBlZTNhMzNjM2IifQ"
+        },
+        {
+          "resource": "repo://main.py#L307-L377",
+          "version": "repo-lines-v1:sha256:e93297e60fc48bf7dfe91f351c64e0a58d165f49d3bca28e85f62d2dc544153a:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0Y2I2MDk2ZWFkZGVkNDkzYzQ4OTA0ZGMyM2QxOTgyODgyOTM5YTQ3MDE0MzRlZDJhMGEwNmU0NWVhMWY0NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhZDNkZDQwM2UzM2E4NGIzMTMwOTVlN2NlNjhmNzNiMjFkMGUwMDBhYTIxYzlkMjNiMWUxYTNlMzMxNjUzNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhM2NmNTE5MjM1NGY3MTYxNWFjNTEwMzRiM2U5N2MyMGVkYTk5NjQzZmNhZjViYmU2ZDQxYWQ1OWJkMTIxNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://main.py#L76-L150",
+          "version": "repo-lines-v1:sha256:4042e1282692defb9e72a3cdfa849c129a48a80fdb9928f4515064f837dd0f1a:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyNTU5NDI3M2FjMDE4OTAwMDRiYmMxMWMwOWJkMWYzMzEzYjZlZjFlNjkxNDk4ZDY1ZGE2ZTRjYzk1OWQ2YmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzYmVjODk1NjNiZGMyZjU4NjdhNjQwMGY5MGJhOWZlZDIwZjE0NmY2YzA4NzAwNGMzNTI4NjlkYmRmYWE2NDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1MGUzN2E4NzgyYjJjNmE0NjkyZDUyYWJiMTRkYTQ1YTRjYzM0NGExZmE5OWE4Njg4NjJlZTE4MWFiNmZiNTMifQ"
         }
       ]
     },
@@ -32,19 +40,19 @@
     },
     {
       "id": "claim_c0ff477ba01641d1ade274f4090a447e",
-      "statement": "models.py defines the SQLAlchemy tables Variety, Product, Batch, and StockMovement plus the Direction (IN/OUT) and TrackingType (WEIGHT/UNITS) enums; both Batch and StockMovement timestamp rows with a received_at column, whereas the report SQL and low_stock.py reference a timestamp column.",
+      "statement": "models.py defines the SQLAlchemy tables Variety, Product, Batch, and StockMovement plus the Direction (IN/OUT), Reason (SALE/RESTOCK/CORRECTION/EXPIRED), and TrackingType (WEIGHT/UNITS) enums. Batch timestamps rows with received_at while StockMovement timestamps rows with timestamp (both defaulting to UTC now); the /reports/last7 SQL and low_stock.py both reference StockMovement.timestamp, consistent with the current schema.",
       "evidence": [
         {
-          "resource": "repo://main.py#L209-L218",
-          "version": "repo-lines-v1:sha256:1743ffb5b1a7d23e1b13d520c421544dad0faf22d2e4c7b2ea2620f425e75c4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2YTBhNjBiMjY4ZDU2YWM5ZWNmNGU5MmY5NmQ2OTdhYmU5YmM1MDIyNmU4MDRlMzg3ZTE1YmVjYTNhNTViMzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4Y2FhZmFhZTIxZDA2NTk2NDJiODNmYjdhNGU0ZjRmMmVmN2M0YTBlYjQzOWYwMWZhMTU1MWMxMTI3MDVjNjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljNjQ2MjI4MjNjNzFiMmY4ZTM1YTZlOWVmYzhhYTdmMjQ5MTY4MjM5NjdkYTM4MGIxMzEyYzdmNjRlN2VjYzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhNjdlZTJlNzc1MWM3ODUwNmM0NGMxZjBlNTIxNzJlMjE0NzlkMmJiNTA5NjYxYjllNTA1ZTM4NzVlYTJkN2MifQ"
+          "resource": "repo://main.py#L336-L344",
+          "version": "repo-lines-v1:sha256:276b425c6ed62e8af4c37f7e4b7c81b70744a60f72a3c7ca30515879fea667f6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY1OTJhMDBhOGUxNTg4Y2QyMTYxYmViZDczZTc4ZWI1MmIxZDYzNzYwMDMyYmM5NzU5NjAzYTcyYjMyZjdjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDdiODAwNjgxNGE4ZWE0NTc5ZTE5MjRlMDQ3NTViNTA4YzNmYjI1YjRlYjA5MTI3OTliYjQ2OTFiYWRkNGQ1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWUzMTRkN2I2MjQ4NzlmOTlhZWQ4ZWFlZGE4NmJhYTg5ODU0MTIxY2U1YTA3ODZlNzk0ZTk2ZTZkOTQwMjc3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzg5YzIwNmIwYmFhYmQ5MDIwNzFmYmU2NDY4ODExZmU5YTU5YzQwNDJmZDRhNTZhMzZkMzNlYzE0MjI2NTgxYyJ9"
         },
         {
-          "resource": "repo://models.py#L6-L45",
-          "version": "repo-lines-v1:sha256:252f5733d7c9c1e4c17211ca29afd591c2dfda7f0c4bcd19681647025a7f96a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjNjRlZWE3MzQ2YmU2ODc2ZTU3ZGI5MjgxZDJjOTNlNWY5MDFkODI1MjkxZmUzZjQzMTRlYTdmNmY5YTk5NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YTc1ZmU1MWIyNTI2MDhhYTNjYzIzOWY3NGVjMzNmYTIxOTJhMzQ5ZDEyM2UzYTQ5NGQ3ZGVlNjVjMGYwZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxMTI4MmQ0NmVhMGM1MjVlY2ZiMjI5NWE0ZDVjN2UxMTU3YTVmOWU5OTRjYjQzZGE2MTM4N2ZmYjU2ZjBiYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://models.py#L34-L53",
+          "version": "repo-lines-v1:sha256:a11b4413ee7e7d27b2b72846be67e18ffb9828aa79c3ac48871acbaa687afb3a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhNzJlYWU1Yzc0M2ZhZTk2MTY5ZjRiNGE5NjJkNjk5NWRmZWVjY2ZmMWNlNzcyNjc4NmVhNmI3MDZmZWZjZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlNTc0NGU2ODc2OWE2YzE5MDE0ZmJjNjdlMTE1ODZiNDJhYjBlZDczMWY3MGFjNzcxOWVhNGM4ZjE1OGJjYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlMTgyMjQ2YTM5MWI2OWU4ODFlMWNiMTk2OWM1OTU0ODIyMzg0MGRjMGEwMzBmMzNjYWQ0M2YwMDlmNmRmZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://scripts/low_stock.py#L14-L14",
-          "version": "repo-lines-v1:sha256:02b711177530072248911b1abe151250275c48c4631a6fb8dcfd507f42eee648:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDJiNzExMTc3NTMwMDcyMjQ4OTExYjFhYmUxNTEyNTAyNzVjNDhjNDYzMWE2ZmI4ZGNmZDUwN2Y0MmVlZTY0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDJiNzExMTc3NTMwMDcyMjQ4OTExYjFhYmUxNTEyNTAyNzVjNDhjNDYzMWE2ZmI4ZGNmZDUwN2Y0MmVlZTY0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODFkZTUxNzUzMDMwZmNiYmFlODZlNmQ1Nzg5OGZhYzNjYWZmMzJmOTA5ZmQ3NDY2MWZmNzMxOTYwNGM2ZDUzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWViM2QzZDE0ZGIxMGNkYWJkZWE2MmExZjk3MWFmNGUxYzNiZWFhYTBiOTBmMDgxNGE3ZWZjZGZhM2ZiMzRjZSJ9"
+          "version": "repo-lines-v1:sha256:33dcb28f82c3c48895369c37c321bbf30b4e0a55eca3dba6cc6b0ae2c1351538:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzNkY2IyOGY4MmMzYzQ4ODk1MzY5YzM3YzMyMWJiZjMwYjRlMGE1NWVjYTNkYmE2Y2M2YjBhZTJjMTM1MTUzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzNkY2IyOGY4MmMzYzQ4ODk1MzY5YzM3YzMyMWJiZjMwYjRlMGE1NWVjYTNkYmE2Y2M2YjBhZTJjMTM1MTUzOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODFkZTUxNzUzMDMwZmNiYmFlODZlNmQ1Nzg5OGZhYzNjYWZmMzJmOTA5ZmQ3NDY2MWZmNzMxOTYwNGM2ZDUzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWViM2QzZDE0ZGIxMGNkYWJkZWE2MmExZjk3MWFmNGUxYzNiZWFhYTBiOTBmMDgxNGE3ZWZjZGZhM2ZiMzRjZSJ9"
         }
       ]
     },
@@ -70,23 +78,19 @@
     },
     {
       "id": "claim_244baab85a55428a9aea8a5b32c92073",
-      "statement": "frontend/src/App.jsx is the dashboard: it polls /varieties and /batches on a 10-second interval, renders varieties and batches with expiry urgency, runs the barcode scan flow, and has a view toggle (stock vs reports) with a Reports button that switches the main panel between the stock dashboard and the Reports component.",
+      "statement": "frontend/src/App.jsx is the dashboard: it polls /varieties and /batches on a 10-second interval (a failed poll never wipes already-loaded data), renders per-variety sections with expiry-urgency styling, runs the barcode scan flow, adds discard and stock-correction actions on batches, and has a view state toggle with a Reports button that switches the main panel between the stock dashboard and the Reports component.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/App.jsx#L161-L166",
+          "resource": "repo://frontend/src/App.jsx#L233-L238",
           "version": "repo-lines-v1:sha256:48e6d2339fa72e021de2935e4ff58cd7a338ee1b3cf25a705484b8f698000e53:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTk2NmZiZmE4ODk5OGRhNzQ2NTZjNTAxOTQ5NTZjMjVmMDg0OTQ1NzY2MGMwMDlmZTYzZDFlOWZhOWRjOTMxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmRjNTJmMDhiMzliMDhiMDFjOGQzMDhiZjg4MGIwYmVmMDJmZDFkZmNjOWQ5YWE5M2E0ZDFiNWY0ZDU4YjZjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTdkODYzMmU1NGU5Mjk4YWJiOTU4NzI3ZTJkNTE0MDhhYmFmMTM2NjAzNTM3OTEwMTQwYWJmNjViMzBhYjYxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWVjZTNhMjRkYTYwNmU2YjYyNTlmMzI2NjM0ZDI0YTA3N2I4YWQxZjY3M2VhZGQzYjQ0ZWQzMTE5ODU4Y2ZjMiJ9"
         },
         {
-          "resource": "repo://frontend/src/App.jsx#L192-L198",
-          "version": "repo-lines-v1:sha256:d661d3181a9ad0012b409e9423573708073cc743a9c14389e3c1373f3b584d14:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZmNDZhZTNkOTRjYzAwZGIwMjc0MjQ0ZTk1MzQxZWQ4ZTg4MTRhNzc4YTE4ZTU2Y2I0MGI1YWRkZmYwMzkxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWYyMTVmZDAzY2ZjMmJlZWJmODA0YTE3YWM1ZTk0Nzk1MWY3Y2QyZGMwNTYwNTIyNDk5YzYwNmZkYmNkNzE4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjVlZDk0ODUzYjZhMjQ5M2Y2NWI0MWM4ZWY1M2Q5NjA1MmFjNWM1YzI1YjBlNDM4NTE1ZTVmYjNiMGY0NTU5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzNjYTBiYWIwZjcwMTdiZTkxODE0Y2QxNmQ1ZDI1NDY2YmNlNTFmNThlMmU2YzE2YmFiN2RkODRiOWQyYTA5NiJ9"
+          "resource": "repo://frontend/src/App.jsx#L264-L269",
+          "version": "repo-lines-v1:sha256:eb5b5277273acfdfab53df5894874fcbbc5d8c6c7ec71ddcca03358e97b3a875:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZmNDZhZTNkOTRjYzAwZGIwMjc0MjQ0ZTk1MzQxZWQ4ZTg4MTRhNzc4YTE4ZTU2Y2I0MGI1YWRkZmYwMzkxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDM3M2FkYjFmMTYwNTM0YzY0NDg1ZTEwMWQ2ZTQ1M2E2MTU4YzZlNzFiYTIxYTJmMzZlYjljNTA4NDc1Y2JiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjVlZDk0ODUzYjZhMjQ5M2Y2NWI0MWM4ZWY1M2Q5NjA1MmFjNWM1YzI1YjBlNDM4NTE1ZTVmYjNiMGY0NTU5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2FmNWYxYTc5ZDA4YjdlZGE0NWRkODU2MTE1MWFkMzAyZmViMTRkODRhMDc1YzUxODIyOTg0YjljOWNkZWU5NSJ9"
         },
         {
-          "resource": "repo://frontend/src/App.jsx#L225-L242",
-          "version": "repo-lines-v1:sha256:2df8c450ab0ceb408b1df71d4812ba14f93353bf16b7a733ca5a3c52b56a83c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlZTg2YzAyOGNkZDQ0ZDliNmE5ZWM2YmJlYWMzOTJhYmZmNzhlYjFjMWM2OGNkNDRmNTc0MDRiYmZkNjk0ZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwYzYxYTVkM2UxMDNiNmY2ZTE4M2Y2MmJhNzdhZDdiOTgxY2Y2ZTIyY2U2NTBhMWFjMjk0ZTNjYTM2YjEyZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjYzMzOThmYmI1YWYxOGY5ODU0YWQwMjg4Mjk1NjgwZDE5MWIyZjg1Y2U2NjZlYjc5NDFkMTExNDNhOGI4NDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjODg4N2U3MGExYWMzOWUzMTRjYTBjN2FlZmQ2ZmRhYmE3ZDg3NDEyODdhZjRjNGZlNWU4N2E1OWQ0ZmQ5ZDcifQ"
-        },
-        {
-          "resource": "repo://frontend/src/App.jsx#L88-L100",
-          "version": "repo-lines-v1:sha256:0bca006b574ce50082c66bb50adb4cf7ad320f6066e2e48e6f50afd2fbf0a2ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NTcxMjhiMjU2NzBhMDE1OTY1NDliYzRkNmM2YmI2Y2QyMmNhM2I4Mjk1NjZiMTRlZWJjZmUyMWQwNDY4ZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzMjMzZjcwYjM3OGMxYjRiNjQyZmE0MjBjZWNkNTVhOWNhYjg5ZjIzMmEyZjYwMWI4NDNiMzEzYWY5M2Q2ODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1OWJjMTEwZTFlYzc3YjA3NzdiZDE2NjRjZDRmNjI0Y2E1MjIxZWZiZjg1ZDJlMTVlMTE4NGFiOTczNDdjMzEifQ"
+          "resource": "repo://frontend/src/App.jsx#L297-L313",
+          "version": "repo-lines-v1:sha256:9343aa8b707cc75e60a61a551a405da3df1c795e48ecdac82f270e0fc5d1b41e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlZTg2YzAyOGNkZDQ0ZDliNmE5ZWM2YmJlYWMzOTJhYmZmNzhlYjFjMWM2OGNkNDRmNTc0MDRiYmZkNjk0ZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YjhjMTA4NWY5NWExYWZhYmU1ZDE1MmFkNThkYjlkYzI2MzM2YzEyMThlMmI4NDBhZTdhZDgyNmEwZDU3NDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjYzMzOThmYmI1YWYxOGY5ODU0YWQwMjg4Mjk1NjgwZDE5MWIyZjg1Y2U2NjZlYjc5NDFkMTExNDNhOGI4NDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4NGRhNWM4NWQ0OGM0OWEyNmI3NzhlMDE3NzE1MTgyMjUyMGJiNmM2MzFkZTMxZmFiYTQxM2JhNmY2NGNjMGMifQ"
         }
       ]
     },
@@ -126,21 +130,21 @@
     },
     {
       "id": "claim_1e9a7cb2bade4721b3512b591b2f8dc0",
-      "statement": "scripts/low_stock.py is a deterministic alert job: it sums OUT movements over the last 7 days, projects days-until-empty per variety, and emails low-stock warnings via SMTP using GMAIL_ADDRESS/GMAIL_PASSWORD; it is intended for scheduled/cron use, not the live request path.",
+      "statement": "scripts/low_stock.py is a deterministic alert job: it sums SALE movements over the last 7 days (filtered on StockMovement.timestamp), projects days-until-empty as remaining × 7 / consumed, flags varieties under 5 days, and emails via smtp.gmail.com:587 with STARTTLS using GMAIL_ADDRESS/GMAIL_PASSWORD; it is intended for scheduled/cron use, not the live request path.",
       "evidence": [
         {
           "resource": "repo://scripts/low_stock.py",
-          "version": "repo-file-v1:sha256:6e84b969d0782f05a894aacd4abfd43e3964a0c496594569be466a74c375840e"
+          "version": "repo-file-v1:sha256:8230b3958ecc56b56d09b4a0cfeea56e24454588c8d1700ea5f9b5cc702e3e4f"
         }
       ]
     },
     {
       "id": "claim_8ab303d155d5472ca085cc5cf5cc50ac",
-      "statement": ".github/workflows/openwiki-update.yml is a monthly scheduled GitHub Action that installs and runs `openwiki code --update` and opens a pull request to refresh the generated wiki.",
+      "statement": ".github/workflows/openwiki-update.yml is a scheduled GitHub Action (monthly cron '0 6 1 * *', plus workflow_dispatch) that checks out full history, installs openwiki@0.7.1, runs `openwiki code --update --print` using an OpenRouter model via OPENROUTER_API_KEY, and opens a pull request from the openwiki/update branch authenticated with the OPENWIKI_PAT secret.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki-update.yml",
-          "version": "repo-file-v1:sha256:5054696365b9043839d13ee8defab0094e9749a0781f442df76e52df3bf1bbc3"
+          "version": "repo-file-v1:sha256:0003cff9a4970bb01f606d1e48d89914bceef69152fe0d7b68676e2936477efd"
         }
       ]
     },
@@ -170,15 +174,15 @@
     },
     {
       "id": "claim_77c0224747ff46138c68f6286051941d",
-      "statement": "frontend/src/Reports.jsx renders four report tables, each fetching its own endpoint via the REPORTS array config (path, columns, per-column formatters); the isWeight() helper normalizes tracking_type casing between raw-SQL responses (WEIGHT) and ORM responses (weight).",
+      "statement": "frontend/src/Reports.jsx renders five report tables (stock-per-variety, fefo-next, expired-with-stock, waste, last7), each fetching its own endpoint via the REPORTS array config (path, column labels, per-column formatters); the isWeight() helper normalizes tracking_type casing between raw-SQL responses (WEIGHT, the stored enum name) and ORM/Pydantic responses (weight, the enum value).",
       "evidence": [
         {
-          "resource": "repo://frontend/src/Reports.jsx#L68-L120",
-          "version": "repo-lines-v1:sha256:19be80307e0e36a4ed2d2a9acd95fc72362c21c7354891de01b9428546760e1e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhMTBjMWIyNmU3YTVhZjcwZmNhMTVlYTIzZWMwOGExN2M0NDBiMWMzOWY5Mzg3ZThhMTViZjlhZmU1MTMyNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkMGYyZDNhM2FhZGEyNzU4NjQ1NzhkMGE0MzkxNTYzOGQ1NDNmZWNhMmM5NDg1OGRiOTQxMjExZTg2Y2VmMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://frontend/src/Reports.jsx#L61-L64",
+          "version": "repo-lines-v1:sha256:b4a9eaa9e7f21a9d60cadaf71f694b71e1e3cb9e39aed7dbfc2ceb54efb15d61:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODYwMzBhODgzZWE4MmQwMDM0ZTg1OGE1OTIxODBjNDZjOTdlMmZiYmVjZjNhMDUyYjZhNGE3MWYyYmJkOWVlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMThhOTE3NTk3MmZlMTVlMmE5NjQxYWIxMzFmNTcxZTZjN2NhYmNhMDY4Mzc2MmViYTVmMjM1M2U0ODNjM2Q1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTE3Zjg3ZDdkMGUxYzA2NjJkNDIxZTczODAwZTAwZDk0OGI5MjQ0OTUwNGQ4NzYyMjlmODlhMTczYTVlNGVkMSJ9"
         },
         {
-          "resource": "repo://frontend/src/Reports.jsx#L7-L54",
-          "version": "repo-lines-v1:sha256:545feb48c135294e2ea41a64ca4efde755129e4b935c9a97cb45d80d8a8f831c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjNGM1MTY5ZDhkMjBlNTJlYTJjMjg4OTg0MDYwYTgxYzcwZmI0OTE5ZDYyNzE3YmEzYTUyNDBkYjI1M2EyZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1NGMzZmMyNGE4ODEzMzg4MGM2MWZhNGM3ZTQ3YjJiYTFhZjEzMGVhZWY2N2VjYTEwYzI4NWMwNjQ0NGIyYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkODUzZWM1NzU5YzU1ZTE0NWU0MWJmM2ZkNjM3OTM0Y2JiNjE5NDgzYWI4NWQ1ZTJhM2RiZWE4MjEwZWY5NmUifQ"
+          "resource": "repo://frontend/src/Reports.jsx#L7-L59",
+          "version": "repo-lines-v1:sha256:473d0192bc81beff9482a5a98ec846a41c4f5843533f6e4c2ea25dec7887fe2f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjNGM1MTY5ZDhkMjBlNTJlYTJjMjg4OTg0MDYwYTgxYzcwZmI0OTE5ZDYyNzE3YmEzYTUyNDBkYjI1M2EyZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1NGMzZmMyNGE4ODEzMzg4MGM2MWZhNGM3ZTQ3YjJiYTFhZjEzMGVhZWY2N2VjYTEwYzI4NWMwNjQ0NGIyYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4OTIzZmVhOGZlMzQzNzdiN2EwOTQyYTZhYzliZDcyZWQxODNiNTZlZGQxODkwYWVmZDZmYzViNjZiNGVkY2UifQ"
         }
       ]
     },
@@ -191,10 +195,24 @@
           "version": "repo-file-v1:sha256:4b4b864dbe45253425d0c925337180ec07e204295179f80f59551216f466f618"
         }
       ]
+    },
+    {
+      "id": "claim_c4885321bc9e494eb8be51d54f604644",
+      "statement": "main.py provides batch-maintenance endpoints: POST /batches/{batch_id}/discard zeroes an expired batch with remaining stock (rejecting with 409 if it is already 0 or not yet expired) and records an EXPIRED/OUT movement, while POST /batches/{batch_id}/correct sets the counted stock to an absolute value and records the delta as a CORRECTION movement (IN if stock grew, OUT if it shrank); both lock the batch with with_for_update().",
+      "evidence": [
+        {
+          "resource": "repo://main.py#L217-L243",
+          "version": "repo-lines-v1:sha256:24b58daa6cfc416b7a36084fc4944396c87c408264c2e95dd80f7317c7d092c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwN2EwM2RhOTEyMzM2ZDkwOGVmYzUxZDU5MTA1ZDIzMTA2M2Y5M2M2ZDE1YjUwMTc5NDQxYjY1MDY0ZWZiYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4ODY5YzQzNGM5MmI3N2U0NTAyNTMyOTU3NjY2ZDEzNzQyYWVjZDcyOTE3NDgyMzlkMTBkODZhMmUzZTVjYzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3ZmE2MDIyZmUwZWI3NGIxMzQxZmIwYzM3MTBkNjg3YjdlMzJiZjM5MWFlZTljZjczNWU2MjQ2ZmU1YWQ4NDMifQ"
+        },
+        {
+          "resource": "repo://main.py#L245-L301",
+          "version": "repo-lines-v1:sha256:4f12160b531e94ef9a726f352f7f618b548cf034038989c9550e5060c3c55fbb:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NmM3ZmQwZDNkY2Y2NzNhMWQxZjZjNTgxMWZhNTA5YjllOGZmM2I1MDNmMGRmMzZlNTgxNTE4ZDdkNWQyNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0N2YwYzkwZTEzN2MxYzAxMmRjY2RhZjAzNjE1NzE2MGE3NTEzOGQzMGE0NWY2NWMzYzViNjkyNmVlMWE4ZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0MGM1YWNmMzIwYmJlMTdmMWY2MTY3YzlkNjRiMDMxODYxNzY0OWM5NzZiN2U2YzQzYTUzMjI3ZmM0ZTJiNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhNGRiNGI0ODk2YjkyZjdmMjQ3YTYwZjM5MjNiM2Q1MjU2NDJkNWNmZjYzMmVmYmEwNDU3Zjc4MzZlMjU5ZDUifQ"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.6.1",
-    "at": "2026-10-01T12:43:49.948Z"
+    "by": "openwiki/0.7.1",
+    "at": "2026-12-02T01:39:54.009Z"
   }
 }
